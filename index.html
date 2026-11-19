@@ -29,11 +29,23 @@
       </svg>
       <p class="eyebrow">섬김 챌린지</p>
       <h1 class="title">인내의 숲</h1>
-      <p class="lead">이름만 입력하면 시작! 내 일정을 적고 체크해서<br>끝낼 때마다 나만의 나무 두 그루에 스티커가 붙어요.</p>
+      <p class="lead">이름과 비밀번호로 들어와요. 내 일정을 적고 체크해서 끝낼 때마다 나만의 나무 두 그루에 스티커가 붙어요.</p>
       <form id="loginForm" class="login" autocomplete="off">
         <label for="nameInput" class="sr-only">이름</label>
         <input id="nameInput" name="name" maxlength="12" placeholder="이름을 입력하세요" required>
-        <button type="submit" class="btn-game">숲에 들어가기</button>
+        <button type="submit" class="btn-game">다음</button>
+      </form>
+      <form id="pinForm" class="login" autocomplete="off" hidden>
+        <p class="pin-who"><b id="pinWho"></b>님</p>
+        <p class="pin-msg" id="pinMsg"></p>
+        <label for="pinInput" class="sr-only">비밀번호 숫자 4자리</label>
+        <input id="pinInput" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="숫자 4자리" autocomplete="off">
+        <div id="pin2Row" hidden>
+          <label for="pin2Input" class="sr-only">비밀번호 한 번 더</label>
+          <input id="pin2Input" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="한 번 더 입력" autocomplete="off">
+        </div>
+        <button type="submit" class="btn-game" id="pinSubmit">들어가기</button>
+        <button type="button" class="btn-ghost" id="pinBack">이름 다시 입력</button>
       </form>
       <p class="login-err" id="loginErr" role="alert" hidden></p>
       <p class="mode" id="modeStart"></p>
@@ -45,45 +57,79 @@
     <header class="hud">
       <div class="brand">인내의 숲</div>
       <div class="hud-right">
+        <button id="galleryBtn" class="btn-ghost nav" type="button" hidden>← 갤러리</button>
+        <button id="myBtn" class="btn-ghost nav" type="button">내 나무</button>
+        <button id="adminBtn" class="btn-ghost nav" type="button" hidden>비밀번호 관리</button>
         <span class="sync" id="syncBadge"></span>
         <span class="me-chip" id="meChip"></span>
+        <button id="pinChangeBtn" class="btn-ghost" type="button">비밀번호 변경</button>
         <button id="logoutBtn" class="btn-ghost" type="button">나가기</button>
       </div>
     </header>
+
+    <section id="galleryView" aria-labelledby="galTitle">
+      <div class="gal-head">
+        <h1 id="galTitle">인내의 숲 갤러리</h1>
+        <p>모두의 나무예요. 이름을 누르면 나무와 이번 주 스케줄을 볼 수 있어요.</p>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+    </section>
+
+    <section id="adminView" class="panel admin-panel" aria-labelledby="admTitle" hidden>
+      <div class="panel-head"><h2 id="admTitle">비밀번호 관리</h2></div>
+      <p class="hint">숫자 4자리를 적고 <b>정하기</b>를 누르면 그 사람 비밀번호가 바로 바뀌어요. 바꾼 비밀번호는 본인에게 알려 주세요. <b>초기화</b>를 누르면 비밀번호가 지워지고, 그 사람이 다음에 들어올 때 직접 새로 정해요.</p>
+      <ul class="adm-list" id="adminList"></ul>
+    </section>
+
+    <div id="personView" hidden>
+    <section class="scene" aria-label="나의 나무">
+      <div class="cloud c1"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M14 48 C2 48 0 34 12 31 C10 18 28 12 36 22 C40 6 66 2 74 18 C84 10 102 16 100 30 C116 30 118 48 104 48 Z"/></svg></div>
+      <div class="cloud c2"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M14 48 C2 48 0 34 12 31 C10 18 28 12 36 22 C40 6 66 2 74 18 C84 10 102 16 100 30 C116 30 118 48 104 48 Z"/></svg></div>
+      <div class="cloud c3"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M14 48 C2 48 0 34 12 31 C10 18 28 12 36 22 C40 6 66 2 74 18 C84 10 102 16 100 30 C116 30 118 48 104 48 Z"/></svg></div>
+      <div class="scene-head">
+        <h2>인내의 숲</h2>
+        <p id="sceneName"></p>
+      </div>
+      <div class="scene-trees">
+        <figure class="tree-fig"><svg id="tree-main" role="img" aria-label="인내의 숲 나무"></svg></figure>
+        <figure class="tree-fig"><svg id="tree-massage" role="img" aria-label="마사지 섬김 나무"></svg></figure>
+      </div>
+      <div class="ground" aria-hidden="true"></div>
+    </section>
 
     <div class="week-bar">
       <nav class="weeks" id="weekTabs" role="tablist" aria-label="주차 선택"></nav>
       <button type="button" class="btn-ghost today" id="todayBtn">이번 주</button>
     </div>
 
-    <section class="trees" aria-label="나의 나무">
-      <figure class="panel tree-panel tree-main">
-        <div class="panel-head">
-          <h2 id="tree-main-title">인내의 숲 나무</h2>
-          <span class="count" id="tree-main-count"></span>
-        </div>
-        <div class="tree-wrap"><svg id="tree-main" viewBox="0 0 400 440" role="img" aria-label="인내의 숲 나무"></svg></div>
-        <figcaption>청소·정리 항목을 끝낼 때마다 1개</figcaption>
-      </figure>
-      <figure class="panel tree-panel tree-massage">
-        <div class="panel-head">
-          <h2 id="tree-massage-title">마사지 섬김 나무</h2>
-          <span class="count" id="tree-massage-count"></span>
-        </div>
-        <div class="tree-wrap"><svg id="tree-massage" viewBox="0 0 400 440" role="img" aria-label="마사지 섬김 나무"></svg></div>
-        <figcaption>마사지 섬김을 하면 1개</figcaption>
-      </figure>
-    </section>
-
     <section class="panel sched-panel" aria-labelledby="schedTitle">
       <div class="panel-head">
         <h2 id="schedTitle">나의 스케줄</h2>
         <span class="count" id="schedRange"></span>
       </div>
-      <p class="hint">날짜를 눌러 시간을 정하고, 끝나면 동그라미를 눌러 체크하세요. 청소·정리 항목은 칸을 모두 체크하면 인내의 숲 나무에, 마사지 섬김은 한 번 체크하면 마사지 섬김 나무에 스티커가 붙어요. 스티커는 1번 칸부터 순서대로 채워져요.</p>
+      <p class="view-only" id="viewOnly" hidden></p>
+      <p class="hint" id="schedHint">날짜를 눌러 시간을 정하고, 끝나면 동그라미를 눌러 체크하세요. 청소·정리 항목은 칸을 모두 체크하면 인내의 숲 나무에, 마사지 섬김은 한 번 체크하면 마사지 섬김 나무에 스티커가 붙어요. 스티커는 1번 칸부터 순서대로 채워져요.</p>
       <div id="groups"></div>
     </section>
+    </div>
   </section>
+
+  <div class="dialog-back" id="pinDialog" hidden>
+    <form class="dialog" id="pinChangeForm" autocomplete="off" aria-labelledby="pinDlgTitle">
+      <h2 id="pinDlgTitle">비밀번호 변경</h2>
+      <label for="curPin">지금 비밀번호</label>
+      <input id="curPin" class="pin" type="password" inputmode="numeric" maxlength="4">
+      <label for="newPin">새 비밀번호 (숫자 4자리)</label>
+      <input id="newPin" class="pin" type="password" inputmode="numeric" maxlength="4">
+      <label for="newPin2">새 비밀번호 한 번 더</label>
+      <input id="newPin2" class="pin" type="password" inputmode="numeric" maxlength="4">
+      <p class="login-err" id="pinChangeErr" role="alert" hidden></p>
+      <div class="dialog-btns">
+        <button type="button" class="btn-ghost" id="pinCancel">취소</button>
+        <button type="submit" class="btn-game">바꾸기</button>
+      </div>
+    </form>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </div>
