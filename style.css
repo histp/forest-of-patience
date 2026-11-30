@@ -464,3 +464,12 @@ input.pin::placeholder { letter-spacing: normal; font-size: 15px; }
 .board-wrap { max-width: 960px; margin-left: auto; margin-right: auto; }
 .deadline.free { background: #E2F1E4; color: #1F5A33; }
 .dl-jump { margin-left: 8px; border: 0; border-radius: 8px; padding: 3px 10px; font-weight: 700; font-size: 12px; background: #8A2B23; color: #fff; }
+
+/* ===== v13: 기록 칸 하나로 · 곰돌이 모양 스티커 ===== */
+.st-head, .sched-table .slot { grid-template-columns: 2.2em minmax(0, 1.2fr) 44px minmax(0, 1fr); }
+.slot-rec .rec.done b { color: var(--gc); }
+.board .slot-in, .g-board .slot-in { transform-origin: 0 0; }
+@media (max-width: 560px) {
+  .sched-table .slot { grid-template-columns: 1.6em minmax(0, 1fr) 44px; }
+  .slot-rec { grid-column: 2 / 4; }
+}
