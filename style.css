@@ -473,3 +473,4 @@ input.pin::placeholder { letter-spacing: normal; font-size: 15px; }
   .sched-table .slot { grid-template-columns: 1.6em minmax(0, 1fr) 44px; }
   .slot-rec { grid-column: 2 / 4; }
 }
+#syncBadge { display: none !important; }

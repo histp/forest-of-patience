@@ -648,7 +648,8 @@ function renderModeBadges() {
   const demo = Store.mode === "demo";
   const el = $("#modeStart");
   el.classList.toggle("err", !!Store.error);
-  el.textContent = !demo ? "Firebase 실시간 연동 중"
+  el.hidden = !demo;                       // 잘 연결되면 아무 글자도 안 보여요
+  el.textContent = !demo ? ""
     : Store.error ? `Firebase 연결 실패: ${Store.error} · 지금은 데모 모드예요`
     : "데모 모드 · 이 기기 브라우저에만 저장돼요 (app.js에 Realtime Database 주소를 넣으면 실시간 공유)";
 }
