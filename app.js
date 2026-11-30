@@ -402,9 +402,24 @@ function stickerAt([cx, cy, w, h], e, mini, maskId) {
   const g = GROUPS[groupIdx(e.t.g)];
   const wk = weekOf(e.w);
   const key = `${e.w}:${e.t.id}`;
+  // 얼굴은 곰돌이 실루엣 비율(0~1)에 맞춰 배치
+  const X = nx => ((nx - 0.5) * w).toFixed(1), Y = ny => ((ny - 0.5) * h).toFixed(1);
+  const r = k => (k * w).toFixed(2);
   return `<g transform="translate(${cx} ${cy})">${mini ? "" : `<title>${esc(`${wk.m} ${wk.k}주차 · ${e.t.name}`)}</title>`}
     <g class="slot-in${!mini && popKeys.has(key) ? " pop" : ""}">
       <rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="${g.color}" mask="url(#${maskId})"/>
+      <circle cx="${X(0.2)}" cy="${Y(0.11)}" r="${r(0.05)}" class="cub-ear"/>
+      <circle cx="${X(0.82)}" cy="${Y(0.11)}" r="${r(0.05)}" class="cub-ear"/>
+      <ellipse cx="${X(0.33)}" cy="${Y(0.34)}" rx="${r(0.09)}" ry="${r(0.05)}" class="cub-shine" transform="rotate(-20 ${X(0.33)} ${Y(0.34)})"/>
+      <ellipse cx="${X(0.24)}" cy="${Y(0.68)}" rx="${r(0.065)}" ry="${r(0.04)}" class="cub-blush"/>
+      <ellipse cx="${X(0.76)}" cy="${Y(0.68)}" rx="${r(0.065)}" ry="${r(0.04)}" class="cub-blush"/>
+      <ellipse cx="${X(0.5)}" cy="${Y(0.71)}" rx="${r(0.13)}" ry="${r(0.095)}" class="cub-muzzle"/>
+      <circle cx="${X(0.36)}" cy="${Y(0.56)}" r="${r(0.042)}" class="cub-eye"/>
+      <circle cx="${X(0.64)}" cy="${Y(0.56)}" r="${r(0.042)}" class="cub-eye"/>
+      <circle cx="${X(0.372)}" cy="${Y(0.545)}" r="${r(0.014)}" class="cub-glint"/>
+      <circle cx="${X(0.652)}" cy="${Y(0.545)}" r="${r(0.014)}" class="cub-glint"/>
+      <ellipse cx="${X(0.5)}" cy="${Y(0.665)}" rx="${r(0.045)}" ry="${r(0.03)}" class="cub-eye"/>
+      <path d="M${X(0.5)} ${Y(0.69)} q0 ${r(0.04)} ${r(-0.04)} ${r(0.045)} M${X(0.5)} ${Y(0.69)} q0 ${r(0.04)} ${r(0.04)} ${r(0.045)}" class="cub-mouth"/>
     </g></g>`;
 }
 

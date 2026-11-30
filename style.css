@@ -474,3 +474,12 @@ input.pin::placeholder { letter-spacing: normal; font-size: 15px; }
   .slot-rec { grid-column: 2 / 4; }
 }
 #syncBadge { display: none !important; }
+
+/* ===== v14: 귀여운 곰돌이 스티커 ===== */
+.cub-ear { fill: rgba(255,255,255,.5); }
+.cub-shine { fill: rgba(255,255,255,.45); }
+.cub-blush { fill: #FF8FA8; opacity: .75; }
+.cub-muzzle { fill: rgba(255,255,255,.85); }
+.cub-eye { fill: #2A1F1A; }
+.cub-glint { fill: #fff; }
+.cub-mouth { fill: none; stroke: #2A1F1A; stroke-width: .9; stroke-linecap: round; }
