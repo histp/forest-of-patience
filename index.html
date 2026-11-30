@@ -82,19 +82,9 @@
     </section>
 
     <div id="personView" hidden>
-    <section class="scene" aria-label="나의 나무">
-      <div class="cloud c1"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M14 48 C2 48 0 34 12 31 C10 18 28 12 36 22 C40 6 66 2 74 18 C84 10 102 16 100 30 C116 30 118 48 104 48 Z"/></svg></div>
-      <div class="cloud c2"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M14 48 C2 48 0 34 12 31 C10 18 28 12 36 22 C40 6 66 2 74 18 C84 10 102 16 100 30 C116 30 118 48 104 48 Z"/></svg></div>
-      <div class="cloud c3"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M14 48 C2 48 0 34 12 31 C10 18 28 12 36 22 C40 6 66 2 74 18 C84 10 102 16 100 30 C116 30 118 48 104 48 Z"/></svg></div>
-      <div class="scene-head">
-        <h2>인내의 숲</h2>
-        <p id="sceneName"></p>
-      </div>
-      <div class="scene-trees">
-        <figure class="tree-fig"><svg id="tree-main" role="img" aria-label="인내의 숲 나무"></svg></figure>
-        <figure class="tree-fig"><svg id="tree-massage" role="img" aria-label="마사지 섬김 나무"></svg></figure>
-      </div>
-      <div class="ground" aria-hidden="true"></div>
+    <section class="board-wrap" aria-label="나무">
+      <svg id="board" class="board" role="img"></svg>
+      <p class="board-counts" id="boardCounts"></p>
     </section>
 
     <div class="week-bar">
@@ -108,7 +98,8 @@
         <span class="count" id="schedRange"></span>
       </div>
       <p class="view-only" id="viewOnly" hidden></p>
-      <p class="hint" id="schedHint">날짜를 눌러 시간을 정하고, 끝나면 동그라미를 눌러 체크하세요. 청소·정리 항목은 칸을 모두 체크하면 인내의 숲 나무에, 마사지 섬김은 한 번 체크하면 마사지 섬김 나무에 스티커가 붙어요. 스티커는 1번 칸부터 순서대로 채워져요.</p>
+      <p class="deadline" id="deadline"></p>
+      <p class="hint" id="schedHint">① 전 주 토요일 낮 12시까지 날짜·시간을 정하고 ② 그 시간이 지난 뒤 동그라미를 눌러 완료하세요. 체크한 시간은 옆 칸에 자동으로 남아요. 청소·정리는 칸을 모두 채우면 인내의 숲 나무에, 마사지 섬김은 한 번 완료하면 마사지 섬김 나무에 스티커가 붙어요.</p>
       <div id="groups"></div>
     </section>
     </div>

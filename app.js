@@ -380,23 +380,53 @@ function treeSVG(kind, earnedOnTree, treeNo, opts = {}) {
   };
 }
 
+/* ---------- 사람별 나무 그림 (보내주신 이미지) ----------
+   trees/ 폴더의 그림 위, 흰 곰돌이 자리에 스티커를 붙여요.
+   main = 왼쪽 나무(청소·정리), massage = 오른쪽 나무(마사지 섬김)
+   각 자리: [가운데 x, 가운데 y, 너비, 높이] (그림 좌표)                       */
+const TREE_IMAGES = {"정기주": {"img": "trees/jeonggiju.webp", "w": 1754, "h": 1240, "main": [[477.2, 565.8, 55.5, 48.5], [552.0, 565.8, 55.0, 48.5], [626.8, 565.8, 55.5, 48.5], [701.5, 565.8, 55.0, 48.5], [477.2, 643.2, 55.5, 48.5], [552.0, 643.0, 55.0, 48.0], [626.8, 643.2, 55.5, 48.5], [701.5, 643.0, 55.0, 48.0], [477.2, 720.5, 55.5, 48.0], [552.0, 720.5, 55.0, 48.0], [626.8, 720.5, 55.5, 48.0], [701.5, 720.5, 55.0, 48.0], [477.2, 798.0, 55.5, 48.0], [552.0, 798.0, 55.0, 48.0], [626.8, 798.0, 55.5, 48.0], [701.5, 798.0, 55.0, 48.0], [477.2, 875.5, 55.5, 48.0], [552.0, 875.5, 55.0, 48.0], [626.8, 875.5, 55.5, 48.0], [701.5, 875.5, 55.0, 48.0]], "massage": [[1067.0, 565.2, 55.0, 48.5], [1141.5, 565.2, 55.0, 48.5], [1216.5, 565.2, 55.0, 48.5], [1291.0, 565.2, 55.0, 48.5], [1067.0, 642.5, 55.0, 48.0], [1141.5, 642.5, 55.0, 48.0], [1216.5, 642.5, 55.0, 48.0], [1291.0, 642.5, 55.0, 48.0], [1067.0, 720.0, 55.0, 48.0], [1141.5, 720.0, 55.0, 48.0], [1216.5, 720.0, 55.0, 48.0], [1291.0, 720.0, 55.0, 48.0], [1067.0, 797.5, 55.0, 48.0], [1141.5, 797.5, 55.0, 48.0], [1216.5, 797.5, 55.0, 48.0], [1291.0, 797.5, 55.0, 48.0], [1067.0, 875.0, 55.0, 48.0], [1141.5, 875.0, 55.0, 48.0], [1216.5, 875.0, 55.0, 48.0], [1291.0, 875.0, 55.0, 48.0]]}, "안서우": {"img": "trees/anseowoo.webp", "w": 1754, "h": 1240, "main": [[442.8, 577.0, 51.5, 46.0], [512.5, 577.0, 51.0, 46.0], [582.2, 577.0, 51.5, 46.0], [652.0, 577.0, 51.0, 46.0], [722.2, 576.5, 51.5, 46.0], [442.8, 650.2, 51.5, 45.5], [512.5, 650.2, 51.0, 45.5], [582.2, 650.2, 51.5, 45.5], [652.0, 650.2, 51.0, 45.5], [722.2, 649.8, 51.5, 45.5], [442.8, 723.8, 51.5, 45.5], [512.5, 723.8, 51.0, 45.5], [582.2, 723.8, 51.5, 45.5], [652.0, 723.8, 51.0, 45.5], [722.2, 723.5, 51.5, 46.0], [442.8, 797.2, 51.5, 45.5], [512.5, 797.2, 51.0, 45.5], [582.2, 797.2, 51.5, 45.5], [652.0, 797.2, 51.0, 45.5], [722.2, 796.8, 51.5, 45.5], [442.8, 870.8, 51.5, 45.5], [512.5, 870.8, 51.0, 45.5], [582.2, 870.8, 51.5, 45.5], [652.0, 870.8, 51.0, 45.5], [722.2, 870.2, 51.5, 45.5]], "massage": [[1108.0, 569.8, 55.0, 48.5], [1183.0, 569.8, 55.0, 48.5], [1257.8, 569.8, 55.5, 48.5], [1108.0, 647.0, 55.0, 48.0], [1183.0, 647.0, 55.0, 48.0], [1257.8, 647.0, 55.5, 48.0], [1108.0, 724.5, 55.0, 48.0], [1183.0, 724.5, 55.0, 48.0], [1257.8, 724.5, 55.5, 48.0], [1108.0, 802.0, 55.0, 48.0], [1183.0, 802.0, 55.0, 48.0], [1257.8, 802.0, 55.5, 48.0], [1108.0, 879.5, 55.0, 48.0], [1183.0, 879.5, 55.0, 48.0], [1257.8, 879.5, 55.5, 48.0]]}, "안지우": {"img": "trees/anjiwoo.webp", "w": 1754, "h": 1240, "main": [[442.8, 577.0, 51.5, 46.0], [512.5, 577.0, 51.0, 46.0], [582.2, 577.0, 51.5, 46.0], [652.0, 577.0, 51.0, 46.0], [722.2, 576.5, 51.5, 46.0], [442.8, 650.2, 51.5, 45.5], [512.5, 650.2, 51.0, 45.5], [582.2, 650.2, 51.5, 45.5], [652.0, 650.2, 51.0, 45.5], [722.2, 649.8, 51.5, 45.5], [442.8, 723.8, 51.5, 45.5], [512.5, 723.8, 51.0, 45.5], [582.2, 723.8, 51.5, 45.5], [652.0, 723.8, 51.0, 45.5], [722.2, 723.5, 51.5, 46.0], [442.8, 797.2, 51.5, 45.5], [512.5, 797.2, 51.0, 45.5], [582.2, 797.2, 51.5, 45.5], [652.0, 797.2, 51.0, 45.5], [722.2, 796.8, 51.5, 45.5], [442.8, 870.8, 51.5, 45.5], [512.5, 870.8, 51.0, 45.5], [582.2, 870.8, 51.5, 45.5], [652.0, 870.8, 51.0, 45.5], [722.2, 870.2, 51.5, 45.5]], "massage": [[1108.0, 569.8, 55.0, 48.5], [1183.0, 569.8, 55.0, 48.5], [1257.8, 569.8, 55.5, 48.5], [1108.0, 647.0, 55.0, 48.0], [1183.0, 647.0, 55.0, 48.0], [1257.8, 647.0, 55.5, 48.0], [1108.0, 724.5, 55.0, 48.0], [1183.0, 724.5, 55.0, 48.0], [1257.8, 724.5, 55.5, 48.0], [1108.0, 802.0, 55.0, 48.0], [1183.0, 802.0, 55.0, 48.0], [1257.8, 802.0, 55.5, 48.0], [1108.0, 879.5, 55.0, 48.0], [1183.0, 879.5, 55.0, 48.0], [1257.8, 879.5, 55.5, 48.0]]}, "이지민": {"img": "trees/leejimin.webp", "w": 1754, "h": 1240, "main": [[442.8, 577.0, 51.5, 46.0], [512.5, 577.0, 51.0, 46.0], [582.2, 577.0, 51.5, 46.0], [652.0, 577.0, 51.0, 46.0], [722.2, 576.5, 51.5, 46.0], [442.8, 650.2, 51.5, 45.5], [512.5, 650.2, 51.0, 45.5], [582.2, 650.2, 51.5, 45.5], [652.0, 650.2, 51.0, 45.5], [722.2, 649.8, 51.5, 45.5], [442.8, 723.8, 51.5, 45.5], [512.5, 723.8, 51.0, 45.5], [582.2, 723.8, 51.5, 45.5], [652.0, 723.8, 51.0, 45.5], [722.2, 723.5, 51.5, 46.0], [442.8, 797.2, 51.5, 45.5], [512.5, 797.2, 51.0, 45.5], [582.2, 797.2, 51.5, 45.5], [652.0, 797.2, 51.0, 45.5], [722.2, 796.8, 51.5, 45.5], [442.8, 870.8, 51.5, 45.5], [512.5, 870.8, 51.0, 45.5], [582.2, 870.8, 51.5, 45.5], [652.0, 870.8, 51.0, 45.5], [722.2, 870.2, 51.5, 45.5]], "massage": [[1108.0, 569.8, 55.0, 48.5], [1183.0, 569.8, 55.0, 48.5], [1257.8, 569.8, 55.5, 48.5], [1108.0, 647.0, 55.0, 48.0], [1183.0, 647.0, 55.0, 48.0], [1257.8, 647.0, 55.5, 48.0], [1108.0, 724.5, 55.0, 48.0], [1183.0, 724.5, 55.0, 48.0], [1257.8, 724.5, 55.5, 48.0], [1108.0, 802.0, 55.0, 48.0], [1183.0, 802.0, 55.0, 48.0], [1257.8, 802.0, 55.5, 48.0], [1108.0, 879.5, 55.0, 48.0], [1183.0, 879.5, 55.0, 48.0], [1257.8, 879.5, 55.5, 48.0]]}, "이지윤": {"img": "trees/leejiyoon.webp", "w": 1754, "h": 1240, "main": [[442.8, 577.0, 51.5, 46.0], [512.5, 577.0, 51.0, 46.0], [582.2, 577.0, 51.5, 46.0], [652.0, 577.0, 51.0, 46.0], [722.2, 576.5, 51.5, 46.0], [442.8, 650.2, 51.5, 45.5], [512.5, 650.2, 51.0, 45.5], [582.2, 650.2, 51.5, 45.5], [652.0, 650.2, 51.0, 45.5], [722.2, 649.8, 51.5, 45.5], [442.8, 723.8, 51.5, 45.5], [512.5, 723.8, 51.0, 45.5], [582.2, 723.8, 51.5, 45.5], [652.0, 723.8, 51.0, 45.5], [722.2, 723.5, 51.5, 46.0], [442.8, 797.2, 51.5, 45.5], [512.5, 797.2, 51.0, 45.5], [582.2, 797.2, 51.5, 45.5], [652.0, 797.2, 51.0, 45.5], [722.2, 796.8, 51.5, 45.5], [442.8, 870.8, 51.5, 45.5], [512.5, 870.8, 51.0, 45.5], [582.2, 870.8, 51.5, 45.5], [652.0, 870.8, 51.0, 45.5], [722.2, 870.2, 51.5, 45.5]], "massage": [[1108.0, 569.8, 55.0, 48.5], [1183.0, 569.8, 55.0, 48.5], [1257.8, 569.8, 55.5, 48.5], [1108.0, 647.0, 55.0, 48.0], [1183.0, 647.0, 55.0, 48.0], [1257.8, 647.0, 55.5, 48.0], [1108.0, 724.5, 55.0, 48.0], [1183.0, 724.5, 55.0, 48.0], [1257.8, 724.5, 55.5, 48.0], [1108.0, 802.0, 55.0, 48.0], [1183.0, 802.0, 55.0, 48.0], [1257.8, 802.0, 55.5, 48.0], [1108.0, 879.5, 55.0, 48.0], [1183.0, 879.5, 55.0, 48.0], [1257.8, 879.5, 55.5, 48.0]]}, "정기언": {"img": "trees/jeonggieon.webp", "w": 1754, "h": 1240, "main": [[477.2, 565.2, 55.5, 48.5], [552.0, 565.2, 55.0, 48.5], [626.8, 565.2, 55.5, 48.5], [701.5, 565.2, 55.0, 48.5], [477.2, 642.5, 55.5, 48.0], [552.0, 642.5, 55.0, 48.0], [626.8, 642.5, 55.5, 48.0], [701.5, 642.5, 55.0, 48.0], [477.2, 720.0, 55.5, 48.0], [552.0, 720.0, 55.0, 48.0], [626.8, 720.0, 55.5, 48.0], [701.5, 720.0, 55.0, 48.0], [477.2, 797.5, 55.5, 48.0], [552.0, 797.5, 55.0, 48.0], [626.8, 797.5, 55.5, 48.0], [701.5, 797.5, 55.0, 48.0], [477.2, 875.0, 55.5, 48.0], [552.0, 875.0, 55.0, 48.0], [626.8, 875.0, 55.5, 48.0], [701.5, 875.0, 55.0, 48.0]], "massage": [[1067.0, 565.2, 55.0, 48.5], [1141.5, 565.2, 55.0, 48.5], [1216.5, 565.2, 55.0, 48.5], [1291.0, 565.2, 55.0, 48.5], [1067.0, 642.8, 55.0, 48.5], [1141.5, 642.8, 55.0, 48.5], [1216.5, 642.8, 55.0, 48.5], [1291.0, 642.8, 55.0, 48.5], [1067.0, 720.0, 55.0, 48.0], [1141.5, 720.0, 55.0, 48.0], [1216.5, 720.0, 55.0, 48.0], [1291.0, 720.0, 55.0, 48.0], [1067.0, 797.5, 55.0, 48.0], [1141.5, 797.5, 55.0, 48.0], [1216.5, 797.5, 55.0, 48.0], [1291.0, 797.5, 55.0, 48.0], [1067.0, 875.0, 55.0, 48.0], [1141.5, 875.0, 55.0, 48.0], [1216.5, 875.0, 55.0, 48.0], [1291.0, 875.0, 55.0, 48.0]]}};
+
+const sizeFor = (name, kind) => (TREE_IMAGES[name] ? TREE_IMAGES[name][kind].length : TREES[kind].size);
+
 function treeState(name, kind) {
-  const T = TREES[kind];
+  const size = sizeFor(name, kind);
   const earned = earnedList(name, kind);
   // 한 그루를 다 채우면 다음 나무로
-  const treeNo = earned.length === 0 ? 1 : Math.ceil(earned.length / T.size);
-  return { treeNo, onTree: earned.slice((treeNo - 1) * T.size, treeNo * T.size), total: earned.length };
+  const treeNo = earned.length === 0 ? 1 : Math.ceil(earned.length / size);
+  return { size, treeNo, onTree: earned.slice((treeNo - 1) * size, treeNo * size), total: earned.length };
 }
 
-function paintTree(svg, name, kind, opts) {
-  const T = TREES[kind];
-  const st = treeState(name, kind);
-  const r = treeSVG(kind, st.onTree, st.treeNo, opts);
-  svg.setAttribute("viewBox", `0 0 ${r.W} ${r.H}`);
-  svg.style.setProperty("--w", r.W);
-  svg.innerHTML = r.svg;
-  svg.setAttribute("aria-label", `${name}의 ${T.title}, ${T.size}칸 중 ${r.filled}개 붙음`);
-  svg.parentElement.classList.toggle("full", r.full);
+// 흰 곰돌이 위에 덮는 색깔 곰돌이 스티커 (그림 속 곰 크기에 맞춤)
+function stickerAt([cx, cy, w], e, mini) {
+  const g = GROUPS[groupIdx(e.t.g)];
+  const k = (w / 46).toFixed(3);
+  const wk = weekOf(e.w);
+  const key = `${e.w}:${e.t.id}`;
+  return `<g transform="translate(${cx} ${cy + 1}) scale(${k})">${mini ? "" : `<title>${esc(`${wk.m} ${wk.k}주차 · ${e.t.name}`)}</title>`}
+    <g class="slot-in${!mini && popKeys.has(key) ? " pop" : ""}">
+      <g fill="${g.color}" stroke="#4E7A22" stroke-width="1.2">${BEAR}</g>
+      <circle cx="-14" cy="-13" r="3.5" class="bear-inner"/><circle cx="14" cy="-13" r="3.5" class="bear-inner"/>
+      <circle cx="-8" cy="0" r="2.6" class="bear-eye"/><circle cx="8" cy="0" r="2.6" class="bear-eye"/>
+      <ellipse cx="0" cy="9" rx="7" ry="5" class="bear-muzzle"/><ellipse cx="0" cy="7.3" rx="2.6" ry="1.8" class="bear-eye"/>
+    </g></g>`;
+}
+
+// 한 사람의 그림 한 장 + 두 나무 스티커
+function paintBoard(svg, name, mini) {
+  const cfg = TREE_IMAGES[name];
+  if (!cfg) { svg.innerHTML = ""; return; }
+  svg.setAttribute("viewBox", mini ? `${cfg.w * 0.17} ${cfg.h * 0.27} ${cfg.w * 0.66} ${cfg.h * 0.73}` : `0 0 ${cfg.w} ${cfg.h}`);
+  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  let html = `<image href="${cfg.img}" x="0" y="0" width="${cfg.w}" height="${cfg.h}"/>`;
+  const label = [];
+  ["main", "massage"].forEach(kind => {
+    const st = treeState(name, kind);
+    st.onTree.forEach((e, i) => { html += stickerAt(cfg[kind][i], e, mini); });
+    label.push(`${TREES[kind].title} ${st.onTree.length}/${st.size}${st.treeNo > 1 ? ` (${st.treeNo}번째)` : ""}`);
+  });
+  svg.innerHTML = html;
+  svg.setAttribute("aria-label", `${name}: ${label.join(", ")}`);
+  return label;
 }
 
 /* ---------- 갤러리 ---------- */
@@ -404,23 +434,93 @@ function renderGallery() {
   const order = PEOPLE.includes(ME) ? [ME, ...PEOPLE.filter(p => p !== ME)] : PEOPLE;
   $("#galleryGrid").innerHTML = order.map(p => `
     <button type="button" class="g-card${p === ME ? " me" : ""}" data-who="${esc(p)}" aria-label="${esc(p)}의 나무 보기">
-      <span class="g-scene">
-        <span class="g-trees">
-          <span class="g-tree"><svg data-kind="main"></svg></span>
-          <span class="g-tree"><svg data-kind="massage"></svg></span>
-        </span>
-        <span class="g-ground"></span>
-      </span>
+      <span class="g-scene"><svg class="g-board" role="img"></svg></span>
       <span class="g-name">${esc(p)}${p === ME ? `<em>나</em>` : ""}</span>
       <span class="g-sub">★ ${earnedList(p, "main").length} · ♥ ${earnedList(p, "massage").length}</span>
     </button>`).join("");
   document.querySelectorAll("#galleryGrid .g-card").forEach(card => {
-    card.querySelectorAll("svg").forEach(svg => paintTree(svg, card.dataset.who, svg.dataset.kind, { mini: true }));
+    paintBoard(card.querySelector(".g-board"), card.dataset.who, true);
   });
 }
 
 /* ---------- 개인 페이지 ---------- */
 const CHECK_SVG = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 6"/></svg>`;
+
+/* ---------- 자동 규칙 ----------
+   1) 스케줄 먼저: 날짜·시간을 적어야 체크할 수 있어요.
+   2) 시간이 지나야 완료: 적어둔 시간이 지나야 체크할 수 있어요.
+   3) 완료 후 수정 금지: 체크하면 시간을 바꾸거나 지울 수 없어요.
+      (잘못 눌렀을 때를 위해 체크 후 UNDO_MIN분 동안만 체크 취소 가능)
+   4) 기록: 일정 등록 시각(dtAt)과 완료 시각(at)을 저장해서 보여줘요.           */
+const UNDO_MIN = 5;
+
+/* 일정 마감: 그 주가 시작하기 전, 전 주 토요일 낮 12시(오전이 끝나는 시각)가 지나면
+   그 주 일정은 새로 적기·지우기·바꾸기 모두 안 돼요. (체크는 시간이 지났으면 가능)
+   예) 11/23(월)~11/29 주의 일정 → 11/21(토) 낮 12시까지 정하기                      */
+const LOCK_WEEKDAY_OFFSET = -2;  // 그 주 월요일 - 2일 = 전 주 토요일
+const LOCK_HOUR = 12;            // 낮 12시
+function weekLockTime(n) {
+  const w = weekOf(n);
+  const d = new Date(w.start);
+  d.setDate(d.getDate() + LOCK_WEEKDAY_OFFSET);
+  d.setHours(LOCK_HOUR, 0, 0, 0);
+  return d;
+}
+// 마감 규칙은 이 날짜에 시작하는 주부터 적용 (그 전 주들은 규칙이 생기기 전이라 마감 없음)
+const LOCK_FROM = "2026-12-07";
+const hasDeadline = n => weekOf(n).start >= new Date(LOCK_FROM + "T00:00:00");
+const isWeekLocked = n => hasDeadline(n) && Date.now() >= weekLockTime(n).getTime();
+// 지금 일정을 적을 수 있는 가장 가까운 주 (이번 주부터 찾음)
+function firstOpenWeekWithDeadline() {
+  return (WEEKS.find(x => hasDeadline(x.n)) || WEEKS[WEEKS.length - 1]).n;
+}
+function firstOpenWeek() {
+  const cur = pickCurrentWeek();
+  const w = WEEKS.find(x => x.n >= cur && !isWeekLocked(x.n));
+  return w ? w.n : cur;
+}
+function fmtLock(n) {
+  const d = weekLockTime(n);
+  return `${d.getMonth() + 1}/${d.getDate()}(${DAYS[d.getDay()]}) 낮 12시`;
+}
+
+function slotState(s, n = WEEK) {
+  const now = Date.now();
+  if (s.done) {
+    const canUndo = s.at && now - s.at < UNDO_MIN * 60000;
+    return { key: canUndo ? "undo" : "locked", can: !!canUndo };
+  }
+  if (!s.dt) return isWeekLocked(n)
+    ? { key: "closed", can: false, why: "일정 마감이 지나 이 칸은 체크할 수 없어요" }
+    : { key: "noTime", can: false, why: "먼저 날짜·시간을 적어 주세요" };
+  const t = new Date(s.dt).getTime();
+  if (!isNaN(t) && now < t) return { key: "wait", can: false, why: `${fmtDT(s.dt)} 이후에 체크할 수 있어요` };
+  return { key: "ready", can: true };
+}
+
+function fmtTS(ms) {
+  if (!ms) return "";
+  const d = new Date(ms);
+  let h = d.getHours(); const m = String(d.getMinutes()).padStart(2, "0");
+  const ap = h < 12 ? "오전" : "오후"; h = h % 12 || 12;
+  return `${d.getMonth() + 1}/${d.getDate()}(${DAYS[d.getDay()]}) ${ap} ${h}:${m}`;
+}
+
+// 체크한 시각 칸 (자동 기록)
+function checkedCell(s) {
+  if (!s.done) return `<span class="ck-empty">—</span>`;
+  return s.at ? `<span class="ck-time">${esc(fmtTS(s.at))}</span>` : `<span class="ck-empty">기록 없음</span>`;
+}
+// 기록 칸: 일정 등록 시각 + 지금 상태 안내
+function recordCell(s, st) {
+  const lines = [];
+  if (s.dtAt) lines.push(`<span class="rec"><b>일정 등록</b>${esc(fmtTS(s.dtAt))}</span>`);
+  if (st.key === "undo") lines.push(`<span class="rec note">${UNDO_MIN}분 안에는 체크를 취소할 수 있어요</span>`);
+  else if (st.key === "locked") lines.push(`<span class="rec note ok">완료</span>`);
+  else if (st.why) lines.push(`<span class="rec note">${esc(st.why)}</span>`);
+  else lines.push(`<span class="rec note ok">지금 체크할 수 있어요</span>`);
+  return lines.join("");
+}
 
 function renderGroups() {
   const gi = groupIndexOf(WEEK, VIEW);
@@ -431,11 +531,21 @@ function renderGroups() {
   $("#schedHint").hidden = !edit;
   $("#viewOnly").hidden = edit;
   $("#viewOnly").textContent = `${VIEW}님의 일정은 보기만 할 수 있어요. 시간 맞출 때 참고하세요.`;
+  const locked = isWeekLocked(WEEK);
+  const dl = $("#deadline");
+  dl.className = "deadline" + (locked ? " closed" : "") + (hasDeadline(WEEK) ? "" : " free");
+  const open = firstOpenWeek();
+  const jump = locked && open !== WEEK
+    ? ` <button type="button" class="dl-jump" data-week="${open}">${weekOf(open).m} ${weekOf(open).k}주차 일정 적으러 가기 →</button>` : "";
+  dl.innerHTML = (!hasDeadline(WEEK)
+    ? `마감 규칙 적용 전 주라 마감 없이 일정을 적고 바꿀 수 있어요. (${fmtLock(firstOpenWeekWithDeadline())} 마감부터 적용)`
+    : locked
+      ? `일정 마감(${fmtLock(WEEK)})이 지났어요. 이 주 일정은 더 이상 적거나 바꿀 수 없어요.`
+      : `일정 등록·수정 마감: ${fmtLock(WEEK)}`) + jump;
   if (gi < 0) { $("#groups").innerHTML = ""; return; }
 
   const g = GROUPS[gi];
   const ts = tasksOfGroup(gi);
-  const dis = edit ? "" : " disabled";
   let html = `<div class="group${edit ? "" : " readonly"}" style="--gc:${g.color}">`;
   ts.forEach(t => {
     const row = rowOf(WEEK, t.id);
@@ -444,17 +554,28 @@ function renderGroups() {
     html += `<div class="row${done ? " done" : ""}${t.once ? " massage" : ""}">
       <div class="row-title"><span>${esc(t.name)}</span>
         <em class="badge">${done ? (t.once ? "마사지 나무에 스티커" : "스티커 받음") : `${k}/${n}`}</em></div>
-      <div class="slots${t.once ? " one" : ""}">`;
+      <div class="sched-table" role="table" aria-label="${esc(t.name)} 일정">
+        <div class="st-head" role="row">
+          <span role="columnheader">회차</span><span role="columnheader">일정</span>
+          <span role="columnheader">완료</span><span role="columnheader">체크한 시간</span><span role="columnheader">기록</span>
+        </div>`;
     slotNums(t).forEach(sn => {
       const s = slotOf(row, sn);
-      html += `<div class="slot">
-        ${t.once ? "" : `<span class="slot-n">${sn}</span>`}
-        <div class="slot-face${s.dt ? " has" : ""}">
-          ${s.dt ? `<span>${esc(fmtDT(s.dt))}</span>` : `<span class="ph">${edit ? "날짜·시간" : "미정"}</span>`}
-          ${edit ? `<input type="datetime-local" id="dt-${t.id}-${sn}" class="slot-dt" data-t="${t.id}" data-n="${sn}" value="${esc(s.dt || "")}" aria-label="${esc(t.name)} ${sn}번째 일정">` : ""}
-          ${edit && s.dt ? `<button type="button" class="slot-clear" data-t="${t.id}" data-n="${sn}" aria-label="일정 지우기">×</button>` : ""}
+      const st = slotState(s);
+      const lockedTime = !!s.done || locked;            // 완료 후 · 마감 후 시간 수정 금지
+      const canClick = edit && st.can;
+      html += `<div class="slot st-${st.key}" role="row">
+        <span class="slot-n" role="cell">${t.once ? "1" : sn}</span>
+        <div class="slot-face${s.dt ? " has" : ""}${lockedTime ? " locked" : ""}" role="cell">
+          ${s.dt ? `<span>${esc(fmtDT(s.dt))}</span>` : `<span class="ph">${locked ? "마감 (미정)" : edit ? "날짜·시간 정하기" : "미정"}</span>`}
+          ${edit && !lockedTime ? `<input type="datetime-local" id="dt-${t.id}-${sn}" class="slot-dt" data-t="${t.id}" data-n="${sn}" value="${esc(s.dt || "")}" aria-label="${esc(t.name)} ${sn}번째 일정">` : ""}
+          ${edit && !lockedTime && s.dt ? `<button type="button" class="slot-clear" data-t="${t.id}" data-n="${sn}" aria-label="일정 지우기">×</button>` : ""}
+          ${lockedTime ? `<span class="lock" aria-label="수정할 수 없음">🔒</span>` : ""}
         </div>
-        <button type="button" class="chk" id="chk-${t.id}-${sn}" data-t="${t.id}" data-n="${sn}" aria-pressed="${!!s.done}" aria-label="${esc(t.name)} ${sn}번째 완료"${dis}>${CHECK_SVG}</button>
+        <span role="cell" class="chk-cell"><button type="button" class="chk" id="chk-${t.id}-${sn}" data-t="${t.id}" data-n="${sn}" aria-pressed="${!!s.done}"
+          aria-label="${esc(t.name)} ${sn}번째 완료"${st.why ? ` title="${esc(st.why)}"` : ""}${canClick ? "" : " disabled"}>${CHECK_SVG}</button></span>
+        <div class="slot-ck" role="cell">${checkedCell(s)}</div>
+        <div class="slot-rec" role="cell">${recordCell(s, st)}</div>
       </div>`;
     });
     html += `</div></div>`;
@@ -463,10 +584,31 @@ function renderGroups() {
   $("#groups").innerHTML = html;
 }
 
+// 시간이 지나 체크 가능해지거나 취소 가능 시간이 끝나면 화면을 다시 그림
+function slotSignature() {
+  if (!VIEW || VIEW === ADMIN_VIEW) return "";
+  const gi = groupIndexOf(WEEK, VIEW);
+  if (gi < 0) return "";
+  return (isWeekLocked(WEEK) ? "L" : "O") + tasksOfGroup(gi).map(t => slotNums(t).map(n => slotState(slotOf(rowOf(WEEK, t.id), n)).key).join(",")).join("|");
+}
+let lastSig = "";
+setInterval(() => {
+  if (!ready) return;
+  const sig = slotSignature();
+  const a = document.activeElement;
+  const busy = a && a.closest && a.closest("#groups") && a.tagName === "INPUT";
+  if (sig !== lastSig && !busy) { lastSig = sig; renderGroups(); }
+}, 20000);
+
 function renderPerson() {
-  paintTree($("#tree-main"), VIEW, "main");
-  paintTree($("#tree-massage"), VIEW, "massage");
-  $("#sceneName").textContent = VIEW === ME ? `${VIEW} (나)` : VIEW;
+  const counts = ["main", "massage"].map(k => {
+    const st = treeState(VIEW, k);
+    const custom = TREE_IMAGES[VIEW] && st.size !== TREES[k].size;   // 항목 이름이 적힌 그림
+    const title = custom ? `${k === "main" ? "왼쪽" : "오른쪽"} 나무 (${k === "main" ? "청소·정리" : "마사지 섬김"})` : TREES[k].title;
+    return `<span><b>${title}</b> ${st.onTree.length} / ${st.size}${st.onTree.length >= st.size ? " 완성!" : ""}${st.treeNo > 1 ? ` · ${st.treeNo}번째 나무` : ""}</span>`;
+  });
+  paintBoard($("#board"), VIEW, false);
+  $("#boardCounts").innerHTML = counts.join("");
   renderTabs();
   renderGroups();
 }
@@ -563,7 +705,7 @@ function onDataChange(d) {
       const kind = treeOfTask(t);
       toast(`${TREES[kind].title}에 스티커! · ${t.name}`);
       const n = earnedList(ME, kind).length;
-      if (n > 0 && n % TREES[kind].size === 0) setTimeout(() => toast(`${TREES[kind].title}가 완성됐어요! 수고했어요`), 1400);
+      if (n > 0 && n % sizeFor(ME, kind) === 0) setTimeout(() => toast(`${TREES[kind].title}가 완성됐어요! 수고했어요`), 1400);
     });
   }
   prevDone = now;
@@ -751,6 +893,11 @@ function bindEvents() {
     WEEK = +b.dataset.week;
     renderAll();
   });
+  $("#deadline").addEventListener("click", e => {
+    const b = e.target.closest(".dl-jump");
+    if (!b) return;
+    WEEK = +b.dataset.week; scrollTabs = true; renderAll();
+  });
   $("#todayBtn").addEventListener("click", () => { WEEK = pickCurrentWeek(); scrollTabs = true; renderAll(); });
 
   const groups = $("#groups");
@@ -761,7 +908,10 @@ function bindEvents() {
       const { t, n } = chk.dataset;
       const task = TASKS.find(x => x.id === t);
       if (taskOwner(WEEK, task) !== ME) return;
-      const cur = !!slotOf(rowOf(WEEK, t), n).done;
+      const slot = slotOf(rowOf(WEEK, t), n);
+      const cur = !!slot.done;
+      const st = slotState(slot);
+      if (!st.can) { if (st.why) toast(st.why); else if (cur) toast("완료한 지 오래되어 취소할 수 없어요."); return; }
       const base = `weeks/w${WEEK}/rows/${t}/s${n}`;
       chk.setAttribute("aria-pressed", String(!cur));   // 누르자마자 바로 보이게
       Store.update({
@@ -778,7 +928,10 @@ function bindEvents() {
     const clr = e.target.closest(".slot-clear");
     if (clr) {
       e.stopPropagation();
-      Store.set(`weeks/w${WEEK}/rows/${clr.dataset.t}/s${clr.dataset.n}/dt`, null);
+      if (slotOf(rowOf(WEEK, clr.dataset.t), clr.dataset.n).done) return;   // 완료 후 수정 금지
+      if (isWeekLocked(WEEK)) { toast("일정 마감이 지나 지울 수 없어요."); renderGroups(); return; }
+      const base = `weeks/w${WEEK}/rows/${clr.dataset.t}/s${clr.dataset.n}`;
+      Store.update({ [`${base}/dt`]: null, [`${base}/dtAt`]: null });
       return;
     }
     const dt = e.target.closest(".slot-dt");
@@ -788,7 +941,10 @@ function bindEvents() {
     if (!canEdit()) return;
     const el = e.target;
     if (el.classList.contains("slot-dt")) {
-      Store.set(`weeks/w${WEEK}/rows/${el.dataset.t}/s${el.dataset.n}/dt`, el.value || null);
+      if (slotOf(rowOf(WEEK, el.dataset.t), el.dataset.n).done) return;     // 완료 후 수정 금지
+      if (isWeekLocked(WEEK)) { toast("일정 마감이 지나 적거나 바꿀 수 없어요."); renderGroups(); return; }
+      const base = `weeks/w${WEEK}/rows/${el.dataset.t}/s${el.dataset.n}`;
+      Store.update({ [`${base}/dt`]: el.value || null, [`${base}/dtAt`]: el.value ? Date.now() : null });
     }
   });
 }

@@ -409,3 +409,58 @@ input.pin::placeholder { letter-spacing: normal; font-size: 15px; }
 .btn-mini { border: 0; border-radius: 10px; padding: 6px 12px; font-weight: 700; background: var(--primary); color: var(--primary-ink); }
 .adm-reset[disabled] { opacity: .45; cursor: default; }
 @media (max-width: 520px) { .adm-set { margin-left: 0; flex: 1; } .adm-set input { flex: 1; width: auto; } }
+
+/* ===== v10: 일정 표 + 기록 칸 ===== */
+.sched-table { display: grid; gap: 4px; margin-top: 6px; }
+.st-head, .sched-table .slot {
+  display: grid; align-items: center; gap: 8px;
+  grid-template-columns: 2.2em minmax(0, 1.2fr) 44px minmax(0, 1fr);
+}
+.st-head { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; padding: 0 2px; }
+.st-head span:first-child, .st-head span:nth-child(3) { text-align: center; }
+.sched-table .slot { padding: 6px 2px; border-top: 1px dashed var(--line); }
+.sched-table .slot-n { width: auto; text-align: center; }
+.chk-cell { display: flex; justify-content: center; }
+.chk[disabled] { opacity: .35; cursor: not-allowed; }
+.chk[aria-pressed="true"][disabled] { opacity: 1; cursor: default; }
+.slot-face.locked { border-style: solid; background: var(--panel); }
+.slot-face .lock { margin-left: auto; font-size: 12px; opacity: .6; }
+.slot-rec { display: grid; gap: 1px; font-size: 12px; line-height: 1.4; color: var(--muted); min-width: 0; font-variant-numeric: tabular-nums; }
+.slot-rec .rec b { font-weight: 700; color: var(--fg); margin-right: 6px; }
+.slot-rec .rec.done b { color: var(--gc); }
+.slot-rec .note { font-size: 11px; }
+.slot-rec .note.ok { color: var(--primary); font-weight: 700; }
+.slot.st-ready .chk { border-color: var(--gc); }
+@media (max-width: 560px) {
+  .st-head { display: none; }
+  .sched-table .slot { grid-template-columns: 1.6em minmax(0, 1fr) 44px; row-gap: 4px; }
+  .slot-rec { grid-column: 2 / 4; }
+}
+
+/* ===== v11: 체크한 시간 칸 · 일정 마감 ===== */
+.st-head, .sched-table .slot { grid-template-columns: 2.2em minmax(0, 1.15fr) 44px minmax(8.5em, .8fr) minmax(0, 1fr); }
+.st-head span:nth-child(4) { text-align: left; }
+.slot-ck { font-size: 13px; font-variant-numeric: tabular-nums; min-width: 0; }
+.slot-ck .ck-time { display: inline-block; padding: 3px 8px; border-radius: 8px; background: var(--panel-2); border: 1.5px solid var(--gc); font-weight: 700; color: var(--fg); white-space: nowrap; }
+.slot-ck .ck-empty { color: var(--muted); }
+.slot.st-closed .slot-face { opacity: .6; }
+.deadline { margin: 0 0 8px; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; background: #FFF4D6; color: #6B4A00; }
+.deadline.closed { background: #F3E1E0; color: #8A2B23; }
+@media (max-width: 560px) {
+  .sched-table .slot { grid-template-columns: 1.6em minmax(0, 1fr) 44px; }
+  .slot-ck { grid-column: 2 / 4; }
+  .slot-ck .ck-empty { display: none; }
+  .slot-ck .ck-time::before { content: "체크 "; font-weight: 400; color: var(--muted); }
+  .slot-rec { grid-column: 2 / 4; }
+}
+
+/* ===== v12: 보내주신 나무 그림 ===== */
+.board-wrap { margin-bottom: 14px; border-radius: 20px; overflow: hidden; background: #BFE3F4; border: 2px solid var(--line); }
+.board { display: block; width: 100%; height: auto; aspect-ratio: 3508 / 2481; }
+.board-counts { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; padding: 10px 12px; background: var(--panel); font-size: 14px; font-variant-numeric: tabular-nums; }
+.board-counts b { font-weight: 800; margin-right: 4px; }
+.g-scene { padding: 0; background: #BFE3F4; }
+.g-board { display: block; width: 100%; height: auto; aspect-ratio: 2315 / 1811; }
+.board-wrap { max-width: 960px; margin-left: auto; margin-right: auto; }
+.deadline.free { background: #E2F1E4; color: #1F5A33; }
+.dl-jump { margin-left: 8px; border: 0; border-radius: 8px; padding: 3px 10px; font-weight: 700; font-size: 12px; background: #8A2B23; color: #fff; }
