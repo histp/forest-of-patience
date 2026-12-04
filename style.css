@@ -483,3 +483,12 @@ input.pin::placeholder { letter-spacing: normal; font-size: 15px; }
 .cub-eye { fill: #2A1F1A; }
 .cub-glint { fill: #fff; }
 .cub-mouth { fill: none; stroke: #2A1F1A; stroke-width: .9; stroke-linecap: round; }
+
+/* ===== v15: 갤러리로 돌아가는 화살표 ===== */
+.brand-wrap { display: flex; align-items: center; gap: 6px; }
+.back-btn {
+  width: 38px; height: 38px; flex: none; display: grid; place-items: center;
+  border: 2px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--fg); padding: 0;
+}
+.back-btn:hover { border-color: var(--primary); }
+.back-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }

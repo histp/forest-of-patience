@@ -55,7 +55,12 @@
   <!-- 게임 화면 -->
   <section id="game" class="screen game" hidden>
     <header class="hud">
-      <div class="brand">인내의 숲</div>
+      <div class="brand-wrap">
+        <button type="button" id="backBtn" class="back-btn" aria-label="모두의 나무로 돌아가기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>
+        </button>
+        <div class="brand">인내의 숲</div>
+      </div>
       <div class="hud-right">
         <button id="myBtn" class="btn-ghost nav" type="button">내 나무</button>
         <button id="adminBtn" class="btn-ghost nav" type="button" hidden>비밀번호 관리</button>

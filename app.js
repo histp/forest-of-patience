@@ -211,6 +211,76 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const keyOf = name => name.trim().replace(/[.#$\[\]\/]/g, "_");
 const mod = (a, n) => ((a % n) + n) % n;
 const weekOf = n => WEEKS.find(w => w.n === n);
+/* =========================================================
+   지난 기록 가져오기 (디스코드 완료글 × 노션 일정 대조 결과)
+   - "✅ 확인된 완료"만 넣어요. △(일정 확인 필요)·❌(당일 마감 지남)는 넣지 않아요.
+   - 일정 시간: 노션에 시간이 있으면 그 시간, 없으면 완료글을 올린 시각으로 적어요.
+   - 체크 시각(at) = 완료글 게시 시각.
+   - 사이트를 여는 첫 사람의 브라우저에서 한 번만 Firebase에 반영돼요
+     (meta/imports/{id}에 기록). 이미 체크된 칸은 건드리지 않아요.
+   ========================================================= */
+const IMPORTS = [{
+  id: "recon-20261204",
+  items: [
+    // [이름, 항목 id, 일정(날짜·시간), 완료글 게시 시각, 메모]
+    ["안서우", "t16", "2026-10-21T14:11", "2026-10-21T14:11", "완료글 10/21 14:11"],
+    ["안서우", "t08", "2026-11-02T22:57", "2026-11-02T22:57", "완료글 11/02 22:57"],
+    ["안서우", "t08", "2026-11-06T12:44", "2026-11-06T12:44", "안지우가 대신 게시 (11/06 12:44)"],
+    ["이지윤", "t05", "2026-10-16T13:43", "2026-10-16T13:43", "완료글 10/16 13:43"],
+    ["이지윤", "t01", "2026-10-19T13:53", "2026-10-19T13:53", "완료글 10/19 13:53"],
+    ["이지윤", "t19", "2026-10-26T11:10", "2026-10-26T11:19", "완료글 10/26 11:19"],
+    ["이지윤", "t19", "2026-10-28T13:30", "2026-10-28T13:43", "완료글 10/28 13:43"],
+    ["정기언", "t08", "2026-11-09T14:18", "2026-11-09T14:18", "완료글 11/09 14:18"],
+    ["정기언", "t08", "2026-11-12T14:16", "2026-11-12T14:16", "완료글 11/12 14:16"],
+    ["정기언", "t08", "2026-11-13T16:35", "2026-11-13T16:35", "완료글 11/13 16:35"]
+  ]
+}];
+
+const weekOfDate = dt => {
+  const d = new Date(dt);
+  const w = WEEKS.find(x => d >= x.start && d < new Date(x.end.getTime() + 86400000));
+  return w ? w.n : null;
+};
+const kst = dt => new Date(dt + ":00+09:00").getTime();
+
+// 가져올 기록을 Firebase 경로별 값으로 바꾸기 (이미 체크된 칸은 그대로 둠)
+function buildImportUpdates(imp) {
+  const up = {};
+  const used = {};                                  // 이번 가져오기에서 이미 쓴 칸
+  imp.items.forEach(([who, tid, dt, posted, note]) => {
+    const n = weekOfDate(dt);
+    const t = TASKS.find(x => x.id === tid);
+    if (n == null || !t || taskOwner(n, t) !== who) { console.warn("가져오기 건너뜀", who, tid, dt); return; }
+    const row = rowOf(n, tid);
+    const nums = slotNums(t);
+    const day = dt.slice(0, 10);
+    const free = sn => !used[`${n}:${tid}:${sn}`];
+    // 1) 같은 날짜로 적힌 칸 → 2) 체크만 되어 있고 시간이 없는 칸 → 3) 빈 칸
+    const sn = nums.find(k => free(k) && (slotOf(row, k).dt || "").slice(0, 10) === day)
+      || nums.find(k => free(k) && slotOf(row, k).done && !slotOf(row, k).dt)
+      || nums.find(k => free(k) && !slotOf(row, k).done && !slotOf(row, k).dt);
+    if (!sn) return;
+    used[`${n}:${tid}:${sn}`] = true;
+    const cur = slotOf(row, sn);
+    const base = `weeks/w${n}/rows/${tid}/s${sn}`;
+    if (!cur.dt) up[`${base}/dt`] = dt;
+    if (!cur.done) up[`${base}/done`] = true;
+    if (!cur.by) up[`${base}/by`] = who;
+    if (!cur.at) up[`${base}/at`] = kst(posted);
+    up[`${base}/note`] = note;
+  });
+  return up;
+}
+
+async function applyImports() {
+  for (const imp of IMPORTS) {
+    if (((DATA.meta || {}).imports || {})[imp.id]) continue;
+    const up = buildImportUpdates(imp);
+    up[`meta/imports/${imp.id}`] = Date.now();
+    try { await Store.update(up); } catch (e) { console.error("가져오기 실패", e); }
+  }
+}
+
 
 function pickCurrentWeek() {
   const now = new Date();
@@ -464,7 +534,7 @@ const CHECK_SVG = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 
    1) 스케줄 먼저: 날짜·시간을 적어야 체크할 수 있어요.
    2) 시간이 지나야 완료: 적어둔 시간이 지나야 체크할 수 있어요.
    3) 완료 후 수정 금지: 체크하면 시간을 바꾸거나 지울 수 없어요.
-      (잘못 눌렀을 때를 위해 체크 후 UNDO_MIN분 동안만 체크 취소 가능)
+      (체크 취소는 언제든 가능 — 시간 제한 없음)
    4) 기록: 일정 등록 시각(dtAt)과 완료 시각(at)을 저장해서 보여줘요.           */
 const UNDO_MIN = 5;
 
@@ -501,8 +571,7 @@ function fmtLock(n) {
 function slotState(s, n = WEEK) {
   const now = Date.now();
   if (s.done) {
-    const canUndo = s.at && now - s.at < UNDO_MIN * 60000;
-    return { key: canUndo ? "undo" : "locked", can: !!canUndo };
+    return { key: "undo", can: true };   // 체크한 칸은 언제든 다시 눌러 취소할 수 있어요
   }
   if (!s.dt) return isWeekLocked(n)
     ? { key: "closed", can: false, why: "일정 마감이 지나 이 칸은 체크할 수 없어요" }
@@ -525,6 +594,7 @@ function recordCell(s, st) {
   const lines = [];
   if (s.dtAt) lines.push(`<span class="rec"><b>일정 등록</b>${esc(fmtTS(s.dtAt))}</span>`);
   if (s.done) lines.push(`<span class="rec done"><b>체크</b>${s.at ? esc(fmtTS(s.at)) : "기록 없음"}</span>`);
+  if (s.note) lines.push(`<span class="rec note">${esc(s.note)}</span>`);
   else if (st.why) lines.push(`<span class="rec note">${esc(st.why)}</span>`);
   else lines.push(`<span class="rec note ok">지금 체크할 수 있어요</span>`);
   return lines.join("");
@@ -623,6 +693,7 @@ function renderPerson() {
 function renderHud() {
   $("#meChip").textContent = ME;
   $("#myBtn").hidden = isAdmin() || VIEW === ME;
+  $("#backBtn").hidden = !VIEW;
   $("#adminBtn").hidden = !isAdmin() || VIEW === ADMIN_VIEW;
 }
 
@@ -686,7 +757,9 @@ function routeFor(view) {
   const i = PEOPLE.indexOf(view);
   return i < 0 ? "" : "p" + i;
 }
+let fromGallery = false;   // 갤러리에서 들어왔으면 화살표 = 브라우저 뒤로가기와 똑같이
 function go(view) {
+  fromGallery = !VIEW && !!view;
   const h = routeFor(view);
   if (("#" + h) === location.hash || (!h && !location.hash)) { applyRoute(); return; }
   if (h) location.hash = h;
@@ -894,6 +967,10 @@ function bindEvents() {
   $("#pinChangeForm").addEventListener("submit", e => { e.preventDefault(); savePinChange(); });
   bindPinInputs(document);
   $("#adminBtn").addEventListener("click", () => go(ADMIN_VIEW));
+  $("#backBtn").addEventListener("click", () => {
+    if (fromGallery) { fromGallery = false; history.back(); }
+    else go("");
+  });
   $("#adminList").addEventListener("submit", e => {
     e.preventDefault();
     const f = e.target.closest(".adm-set");
@@ -934,7 +1011,7 @@ function bindEvents() {
       const slot = slotOf(rowOf(WEEK, t), n);
       const cur = !!slot.done;
       const st = slotState(slot);
-      if (!st.can) { if (st.why) toast(st.why); else if (cur) toast("완료한 지 오래되어 취소할 수 없어요."); return; }
+      if (!st.can) { if (st.why) toast(st.why); return; }
       const base = `weeks/w${WEEK}/rows/${t}/s${n}`;
       chk.setAttribute("aria-pressed", String(!cur));   // 누르자마자 바로 보이게
       Store.update({
@@ -991,6 +1068,9 @@ function bindEvents() {
   });
   await Store.init();
   renderModeBadges();
+  // 데이터가 처음 도착하면 지난 기록 가져오기 (한 번만)
+  const waitImport = () => (DATA.meta ? applyImports() : setTimeout(waitImport, 50));
+  waitImport();
   // 이 기기에서 이미 들어온 적이 있고, 그 사이 비밀번호가 바뀌지 않았으면 바로 입장
   let saved = "", auth = "";
   try { saved = localStorage.getItem(LS_ME) || ""; auth = localStorage.getItem(LS_AUTH) || ""; } catch (e) {}
