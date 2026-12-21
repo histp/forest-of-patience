@@ -230,14 +230,57 @@ const IMPORTS = [{
     ["이지윤", "t01", "2026-10-19T13:53", "2026-10-19T13:53", "완료글 10/19 13:53"],
     ["이지윤", "t19", "2026-10-26T11:10", "2026-10-26T11:19", "완료글 10/26 11:19"],
     ["이지윤", "t19", "2026-10-28T13:30", "2026-10-28T13:43", "완료글 10/28 13:43"],
-    ["정기언", "t08", "2026-11-09T14:18", "2026-11-09T14:18", "완료글 11/09 14:18"],
-    ["정기언", "t08", "2026-11-12T14:16", "2026-11-12T14:16", "완료글 11/12 14:16"],
     ["정기언", "t08", "2026-11-13T16:35", "2026-11-13T16:35", "완료글 11/13 16:35"]
   ]
 }];
 
+// 2차: 최종 확인된 일정·완료 목록 (12/21). 시간은 몰라서 날짜만 넣어요.
+const C = "최종 확인된 완료";
+IMPORTS.push({
+  id: "confirmed-20261221",
+  // 1차에 들어갔지만 최종 목록에는 없는 기록 → 되돌리기 [이름, 항목, 날짜, 1차 메모]
+  remove: [
+    ["정기언", "t08", "2026-11-09", "완료글 11/09 14:18"],
+    ["정기언", "t08", "2026-11-12", "완료글 11/12 14:16"]
+  ],
+  items: [
+    ["안지우", "t05", "2026-09-07", null, C],
+    ["안지우", "t22", "2026-11-02", null, C],
+    ["안서우", "t03", "2026-10-06", null, C], ["안서우", "t02", "2026-10-06", null, C],
+    ["안서우", "t03", "2026-10-07", null, C], ["안서우", "t01", "2026-10-07", null, C],
+    ["안서우", "t19", "2026-10-12", null, C], ["안서우", "t21", "2026-10-12", null, C], ["안서우", "t20", "2026-10-12", null, C],
+    ["안서우", "t16", "2026-10-21", null, C],
+    ["안서우", "t08", "2026-11-02", null, C], ["안서우", "t09", "2026-11-02", null, C], ["안서우", "t10", "2026-11-02", null, C],
+    ["안서우", "t08", "2026-11-06", null, C], ["안서우", "t09", "2026-11-06", null, C],
+    ["안서우", "t06", "2026-11-09", null, C], ["안서우", "t05", "2026-11-09", null, C],
+    ["이지윤", "t10", "2026-10-07", null, C], ["이지윤", "t08", "2026-10-07", null, C], ["이지윤", "t09", "2026-10-07", null, C],
+    ["이지윤", "t06", "2026-10-12", null, C], ["이지윤", "t05", "2026-10-12", null, C],
+    ["이지윤", "t05", "2026-10-16", null, C], ["이지윤", "t06", "2026-10-16", null, C],
+    ["이지윤", "t01", "2026-10-19", null, C], ["이지윤", "t02", "2026-10-19", null, C],
+    ["이지윤", "t03", "2026-10-21", null, C], ["이지윤", "t02", "2026-10-21", null, C],
+    ["이지윤", "t03", "2026-10-23", null, C], ["이지윤", "t02", "2026-10-23", null, C],
+    ["이지윤", "t19", "2026-10-26", null, C], ["이지윤", "t20", "2026-10-26", null, C],
+    ["이지윤", "t20", "2026-10-28", null, C], ["이지윤", "t19", "2026-10-28", null, C],
+    ["이지윤", "t20", "2026-10-30", null, C],
+    ["이지윤", "t17", "2026-11-02", null, C], ["이지윤", "t16", "2026-11-02", null, C],
+    ["이지윤", "t17", "2026-11-04", null, C], ["이지윤", "t16", "2026-11-04", null, C],
+    ["이지윤", "t17", "2026-11-06", null, C],
+    ["이지윤", "t12", "2026-11-09", null, C], ["이지윤", "t14", "2026-11-09", null, C],
+    ["이지윤", "t12", "2026-11-12", null, C], ["이지윤", "t14", "2026-11-12", null, C], ["이지윤", "t15", "2026-11-12", null, C],
+    ["이지윤", "t11", "2026-11-19", null, C],
+    ["이지민", "t08", "2026-10-26", null, C], ["이지민", "t09", "2026-10-26", null, C],
+    ["이지민", "t22", "2026-11-19", null, C],
+    ["정기언", "t17", "2026-10-26", null, C], ["정기언", "t16", "2026-10-26", null, C],
+    ["정기언", "t16", "2026-10-28", null, C],
+    ["정기언", "t14", "2026-11-02", null, C],
+    ["정기언", "t15", "2026-11-05", null, C],
+    ["정기언", "t08", "2026-11-13", null, C], ["정기언", "t09", "2026-11-13", null, C],
+    ["정기언", "t05", "2026-11-20", null, C], ["정기언", "t06", "2026-11-20", null, C]
+  ]
+});
+
 const weekOfDate = dt => {
-  const d = new Date(dt);
+  const d = parseDT(dt);
   const w = WEEKS.find(x => d >= x.start && d < new Date(x.end.getTime() + 86400000));
   return w ? w.n : null;
 };
@@ -266,8 +309,22 @@ function buildImportUpdates(imp) {
     if (!cur.dt) up[`${base}/dt`] = dt;
     if (!cur.done) up[`${base}/done`] = true;
     if (!cur.by) up[`${base}/by`] = who;
-    if (!cur.at) up[`${base}/at`] = kst(posted);
-    up[`${base}/note`] = note;
+    if (!cur.at) {
+      if (posted) up[`${base}/at`] = kst(posted);
+      else { up[`${base}/at`] = kst(dt + "T12:00"); up[`${base}/atDateOnly`] = true; }   // 시간 모름: 날짜만
+    }
+    if (!cur.note) up[`${base}/note`] = note;
+  });
+  // 되돌리기: 1차 가져오기로 들어간 칸(메모가 같은 칸)만 비워요
+  (imp.remove || []).forEach(([who, tid, day, note]) => {
+    const n = weekOfDate(day);
+    const t = TASKS.find(x => x.id === tid);
+    if (n == null || !t) return;
+    const row = rowOf(n, tid);
+    slotNums(t).forEach(k => {
+      const sl = slotOf(row, k);
+      if (sl.note === note && (sl.dt || "").slice(0, 10) === day) up[`weeks/w${n}/rows/${tid}/s${k}`] = null;
+    });
   });
   return up;
 }
@@ -335,8 +392,12 @@ function stickerSet() {
 }
 
 const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+// "2026-10-06"처럼 날짜만 있으면 시간 없이 날짜만 보여줘요
+const parseDT = v => new Date(v && v.length === 10 ? v + "T00:00" : v);
+const fmtDay = d => `${d.getMonth() + 1}/${d.getDate()}(${DAYS[d.getDay()]})`;
 function fmtDT(v) {
   if (!v) return "";
+  if (v.length === 10) return fmtDay(parseDT(v));
   const d = new Date(v);
   if (isNaN(d)) return v;
   let h = d.getHours(); const m = String(d.getMinutes()).padStart(2, "0");
@@ -576,7 +637,7 @@ function slotState(s, n = WEEK) {
   if (!s.dt) return isWeekLocked(n)
     ? { key: "closed", can: false, why: "일정 마감이 지나 이 칸은 체크할 수 없어요" }
     : { key: "noTime", can: false, why: "먼저 날짜·시간을 적어 주세요" };
-  const t = new Date(s.dt).getTime();
+  const t = parseDT(s.dt).getTime();
   if (!isNaN(t) && now < t) return { key: "wait", can: false, why: `${fmtDT(s.dt)} 이후에 체크할 수 있어요` };
   return { key: "ready", can: true };
 }
@@ -593,7 +654,7 @@ function fmtTS(ms) {
 function recordCell(s, st) {
   const lines = [];
   if (s.dtAt) lines.push(`<span class="rec"><b>일정 등록</b>${esc(fmtTS(s.dtAt))}</span>`);
-  if (s.done) lines.push(`<span class="rec done"><b>체크</b>${s.at ? esc(fmtTS(s.at)) : "기록 없음"}</span>`);
+  if (s.done) lines.push(`<span class="rec done"><b>체크</b>${s.at ? esc(s.atDateOnly ? fmtDay(new Date(s.at)) : fmtTS(s.at)) : "기록 없음"}</span>`);
   if (s.note) lines.push(`<span class="rec note">${esc(s.note)}</span>`);
   else if (st.why) lines.push(`<span class="rec note">${esc(st.why)}</span>`);
   else lines.push(`<span class="rec note ok">지금 체크할 수 있어요</span>`);
