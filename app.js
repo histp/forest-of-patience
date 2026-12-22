@@ -279,6 +279,13 @@ IMPORTS.push({
   ]
 });
 
+// 3차(12/22): 1·2차 기록을 한 번 더 적용 — 아직 반영 안 된 칸만 채워요 (이미 있는 칸은 그대로)
+IMPORTS.push({
+  id: "reapply-20261222",
+  items: [...IMPORTS[0].items, ...IMPORTS[1].items],
+  remove: IMPORTS[1].remove
+});
+
 const weekOfDate = dt => {
   const d = parseDT(dt);
   const w = WEEKS.find(x => d >= x.start && d < new Date(x.end.getTime() + 86400000));
@@ -297,13 +304,16 @@ function buildImportUpdates(imp) {
     const row = rowOf(n, tid);
     const nums = slotNums(t);
     const day = dt.slice(0, 10);
-    const free = sn => !used[`${n}:${tid}:${sn}`];
+    const key = k => `${n}:${tid}:${k}`;
+    const free = k => !used[key(k)];
+    // 이번 묶음에서 이미 같은 날짜로 채운 칸이 있으면 그 칸을 같이 써요 (중복 방지)
+    if (nums.some(k => used[key(k)] === day)) return;
     // 1) 같은 날짜로 적힌 칸 → 2) 체크만 되어 있고 시간이 없는 칸 → 3) 빈 칸
     const sn = nums.find(k => free(k) && (slotOf(row, k).dt || "").slice(0, 10) === day)
       || nums.find(k => free(k) && slotOf(row, k).done && !slotOf(row, k).dt)
       || nums.find(k => free(k) && !slotOf(row, k).done && !slotOf(row, k).dt);
     if (!sn) return;
-    used[`${n}:${tid}:${sn}`] = true;
+    used[key(sn)] = day;
     const cur = slotOf(row, sn);
     const base = `weeks/w${n}/rows/${tid}/s${sn}`;
     if (!cur.dt) up[`${base}/dt`] = dt;
@@ -597,7 +607,7 @@ const CHECK_SVG = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 
    3) 완료 후 수정 금지: 체크하면 시간을 바꾸거나 지울 수 없어요.
       (체크 취소는 언제든 가능 — 시간 제한 없음)
    4) 기록: 일정 등록 시각(dtAt)과 완료 시각(at)을 저장해서 보여줘요.           */
-const UNDO_MIN = 5;
+// 체크 취소: 시간 제한 없음 (언제든 다시 눌러 취소 가능)
 
 /* 일정 마감: 그 주가 시작하기 전, 전 주 토요일 낮 12시(오전이 끝나는 시각)가 지나면
    그 주 일정은 새로 적기·지우기·바꾸기 모두 안 돼요. (체크는 시간이 지났으면 가능)
